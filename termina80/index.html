@@ -617,6 +617,12 @@ go run ./cmd/termina-input -addr 192.168.4.1:2323</pre>
             <li>A keyboard sends the places of its keys, not letters: <code>keymap fr</code> (AZERTY, with AltGr and the dead keys <code>^</code> and <code>¨</code>) or <code>keymap us</code> (QWERTY) picks the layout, saved as <code>keymap</code> in <code>/etc/termina.conf</code>. On a phone, choose the same layout in the app.</li>
           </ul>
           <div class="callout">Bluetooth LE only: the ESP32-S3 has no Bluetooth Classic, so keyboards that only speak Classic cannot pair. Bluetooth is off until turned on; on, it takes about 37 KB of internal RAM, and the Wi-Fi sleeps between beacons, so <code>termina-input</code> can lag up to ~100 ms.</div>
+          <h4>Emergency keys</h4>
+          <p>As on Linux, a few keys work even when a program has the console stuck, from any keyboard (USB, Bluetooth, <code>termina-input</code>):</p>
+          <ul>
+            <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> reboots at once.</li>
+            <li>Magic SysRq: hold <kbd>Alt</kbd>, press <kbd>Print Screen</kbd> (SysRq), then a letter, Alt still held. <kbd>K</kbd> kills every program of the console shown (its shell stays), <kbd>E</kbd> sends TERM and <kbd>I</kbd> KILL to every program of every console but the shells, <kbd>B</kbd> reboots, <kbd>C</kbd> crashes on purpose (a panic report and a core dump, to see where a hang was), <kbd>H</kbd> lists them in <code>dmesg</code>.</li>
+          </ul>
         </article>
 
         <!-- Share -->
