@@ -588,6 +588,8 @@ pio run -d firmware -t upload -t monitor</pre>
           </ul>
 <pre>/$ wifi "MyNetwork" password</pre>
           <p>TERMINA joins it without rebooting and saves it in NVS for the next boots; if it cannot, the access point comes back. Until Wi-Fi is up, the serial monitor (115200 baud) works as a keyboard.</p>
+          <h4>USB Wi-Fi adapter</h4>
+          <p>Since v9.24.0 a USB Wi-Fi adapter built on the Ralink RT2571W/RT73 chip (D-Link DWL-G122 rev C1 and other rt73 sticks), plugged into the USB card, can replace the ESP32's radio. The USB card joins the network itself (open or WPA2-PSK networks, 802.11g), and the network comes up as <code>eth0</code>, with DHCP. When you plug it in, it joins the network you saved, and <code>wifi "MyNetwork" password</code> goes through it. <code>cat /n/usb/eth0/status</code> shows the network, channel and signal; <code>/n/usb/eth0/networks</code> lists the last scan. WPA3 is not supported.</p>
           <div class="callout">Plug the USB cable into the port marked <strong>UART</strong>. The partition table is <code>firmware/partitions.csv</code>: 4 MB for the program, 11.9 MB for the filesystem. A freshly flashed board formats it on first boot.</div>
         </article>
 
